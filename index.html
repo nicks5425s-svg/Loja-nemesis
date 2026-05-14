@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEMESSIS — Loja de Jogos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <polygon points="16,2 30,10 30,22 16,30 2,22 2,10" fill="none" stroke="#00cfff" stroke-width="1.5"/>
+        <polygon points="16,7 25,12 25,20 16,25 7,20 7,12" fill="#00cfff" opacity="0.15"/>
+        <path d="M10 16 L14 12 L18 16 L22 12" stroke="#00cfff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">NEMESSIS</span>
+    </a>
+
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar jogos, DLCs, Gift Cards..." />
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#ofertas" class="nav-hot">🔥 Ofertas</a>
+      <a href="#giftcards">Gift Cards</a>
+      <a href="#drops">Cashback</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" stroke-width="1.5"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.5"/><path d="M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="btn-login" id="openLogin">Entrar</button>
+    </div>
+  </div>
+
+  <!-- Platform bar -->
+  <div class="platform-bar">
+    <a href="#" data-platform="PC" class="platform-link active">PC</a>
+    <a href="#" data-platform="PlayStation" class="platform-link">PlayStation</a>
+    <a href="#" data-platform="Xbox" class="platform-link">Xbox</a>
+    <a href="#" data-platform="Nintendo" class="platform-link">Nintendo</a>
+    <a href="#" data-platform="Mobile" class="platform-link">Mobile</a>
+    <a href="#" data-platform="CriticalLeap" class="platform-link special">CriticalLeap</a>
+    <a href="#" data-platform="spawnd" class="platform-link special">spawnd</a>
+  </div>
+</header>
+
+<!-- ══════════════════ SIDE MENU ══════════════════ -->
+<div class="side-menu" id="sideMenu">
+  <div class="side-menu-inner">
+    <button class="close-menu" id="closeMenu">✕</button>
+    <div class="side-logo">NEMESSIS</div>
+    <nav class="side-nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#ofertas">Ofertas <span class="badge-new">QUENTE</span></a>
+      <a href="#giftcards">Gift Cards</a>
+      <div class="side-divider"></div>
+      <a href="#">PC</a>
+      <a href="#">PlayStation</a>
+      <a href="#">Xbox</a>
+      <a href="#">Nintendo</a>
+      <a href="#">Mobile</a>
+      <div class="side-divider"></div>
+      <a href="#">CriticalLeap</a>
+      <a href="#">spawnd</a>
+      <div class="side-divider"></div>
+      <a href="#drops">Cashback em Drops</a>
+      <a href="#suporte">Suporte</a>
+    </nav>
+  </div>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ══════════════════ HERO BANNER ══════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="--bg: url('https://images.unsplash.com/photo-1624138784614-87fd1b6528f8?w=1400&q=80')">
+      <div class="hero-content">
+        <div class="hero-tag">LANÇAMENTO EM DESTAQUE</div>
+        <h1 class="hero-title">Eclipse<br><span>Protocol</span></h1>
+        <p class="hero-sub">Sombras caem. Heróis se levantam.</p>
+        <div class="hero-price-block">
+          <span class="hero-original">R$ 149,90</span>
+          <span class="hero-discount">-30%</span>
+          <span class="hero-price">R$ 104,93</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="addToCart({id:1,name:'Eclipse Protocol',price:104.93,img:'https://images.unsplash.com/photo-1624138784614-87fd1b6528f8?w=300&q=80'})">Adicionar ao Carrinho</button>
+          <button class="btn-ghost">Ver Detalhes</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" style="--bg: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1400&q=80')">
+      <div class="hero-content">
+        <div class="hero-tag">NOVO</div>
+        <h1 class="hero-title">Brick<br><span>Gene Protocol</span></h1>
+        <p class="hero-sub">DNA. Missão. Sobrevivência.</p>
+        <div class="hero-price-block">
+          <span class="hero-original">R$ 89,90</span>
+          <span class="hero-discount">-20%</span>
+          <span class="hero-price">R$ 71,92</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="addToCart({id:2,name:'Brick Gene Protocol',price:71.92,img:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&q=80'})">Adicionar ao Carrinho</button>
+          <button class="btn-ghost">Ver Detalhes</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" style="--bg: url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=1400&q=80')">
+      <div class="hero-content">
+        <div class="hero-tag">INDIE DESTAQUE</div>
+        <h1 class="hero-title">Silvanéria<br><span>Eco das Sombras</span></h1>
+        <p class="hero-sub">Um mundo sombrio. Uma missão solitária.</p>
+        <div class="hero-price-block">
+          <span class="hero-original">R$ 49,90</span>
+          <span class="hero-discount">-40%</span>
+          <span class="hero-price">R$ 29,94</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="addToCart({id:3,name:'Silvanéria: Eco das Sombras',price:29.94,img:'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=300&q=80'})">Adicionar ao Carrinho</button>
+          <button class="btn-ghost">Ver Detalhes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <button class="dot active" onclick="goToSlide(0)"></button>
+    <button class="dot" onclick="goToSlide(1)"></button>
+    <button class="dot" onclick="goToSlide(2)"></button>
+  </div>
+  <button class="hero-arrow left" onclick="prevSlide()">‹</button>
+  <button class="hero-arrow right" onclick="nextSlide()">›</button>
+</section>
+
+<!-- ══════════════════ OFERTAS ══════════════════ -->
+<section class="section" id="ofertas">
+  <div class="section-header">
+    <h2 class="section-title"><span class="accent">🔥</span> Ofertas Imperdíveis</h2>
+    <a href="#" class="see-all">Ver todas →</a>
+  </div>
+  <div class="countdown-bar">
+    <span>Termina em:</span>
+    <div class="countdown" id="countdown">
+      <span id="hours">00</span>h <span id="minutes">00</span>m <span id="seconds">00</span>s
+    </div>
+  </div>
+  <div class="games-grid" id="offersGrid"></div>
+</section>
+
+<!-- ══════════════════ CATÁLOGO ══════════════════ -->
+<section class="section" id="catalogo">
+  <div class="section-header">
+    <h2 class="section-title">Catálogo</h2>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="acao">Ação</button>
+      <button class="filter-btn" data-filter="rpg">RPG</button>
+      <button class="filter-btn" data-filter="aventura">Aventura</button>
+      <button class="filter-btn" data-filter="indie">Indie</button>
+      <button class="filter-btn" data-filter="estrategia">Estratégia</button>
+    </div>
+  </div>
+  <div class="games-grid" id="catalogGrid"></div>
+  <button class="btn-load-more" id="loadMore">Carregar Mais</button>
+</section>
+
+<!-- ══════════════════ GIFT CARDS ══════════════════ -->
+<section class="section gift-section" id="giftcards">
+  <h2 class="section-title">Gift Cards</h2>
+  <div class="gift-grid">
+    <div class="gift-card" onclick="addToCart({id:101,name:'Gift Card Steam R$50',price:50,img:''})">
+      <div class="gift-logo steam">STEAM</div>
+      <div class="gift-values">
+        <button class="gift-val active">R$25</button>
+        <button class="gift-val">R$50</button>
+        <button class="gift-val">R$100</button>
+        <button class="gift-val">R$200</button>
+      </div>
+      <button class="btn-primary small">Comprar</button>
+    </div>
+    <div class="gift-card" onclick="addToCart({id:102,name:'Gift Card PlayStation R$50',price:50,img:''})">
+      <div class="gift-logo ps">PlayStation</div>
+      <div class="gift-values">
+        <button class="gift-val active">R$25</button>
+        <button class="gift-val">R$50</button>
+        <button class="gift-val">R$100</button>
+        <button class="gift-val">R$200</button>
+      </div>
+      <button class="btn-primary small">Comprar</button>
+    </div>
+    <div class="gift-card" onclick="addToCart({id:103,name:'Gift Card Xbox R$50',price:50,img:''})">
+      <div class="gift-logo xbox">Xbox</div>
+      <div class="gift-values">
+        <button class="gift-val active">R$25</button>
+        <button class="gift-val">R$50</button>
+        <button class="gift-val">R$100</button>
+        <button class="gift-val">R$200</button>
+      </div>
+      <button class="btn-primary small">Comprar</button>
+    </div>
+    <div class="gift-card" onclick="addToCart({id:104,name:'Gift Card Nintendo R$50',price:50,img:''})">
+      <div class="gift-logo nintendo">Nintendo</div>
+      <div class="gift-values">
+        <button class="gift-val active">R$25</button>
+        <button class="gift-val">R$50</button>
+        <button class="gift-val">R$100</button>
+        <button class="gift-val">R$200</button>
+      </div>
+      <button class="btn-primary small">Comprar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ DROPS / CASHBACK ══════════════════ -->
+<section class="section drops-section" id="drops">
+  <div class="drops-inner">
+    <div class="drops-text">
+      <div class="drops-tag">EXCLUSIVO NEMESSIS</div>
+      <h2>Cashback em <span class="accent">Drops</span></h2>
+      <p>Cada compra acumula Drops — a moeda de recompensa da NEMESSIS. Troque por descontos, jogos e conteúdos exclusivos.</p>
+      <ul class="drops-list">
+        <li>🎯 1 Drop = R$0,10 em cashback</li>
+        <li>⚡ Bônus em compras acima de R$100</li>
+        <li>🎮 Resgate jogos completos</li>
+        <li>🔥 Drops extras em eventos especiais</li>
+      </ul>
+      <button class="btn-primary" id="openLogin2">Ativar Drops</button>
+    </div>
+    <div class="drops-visual">
+      <div class="drops-orb">
+        <svg viewBox="0 0 120 120" width="200" height="200">
+          <defs>
+            <radialGradient id="orbGrad" cx="40%" cy="35%">
+              <stop offset="0%" stop-color="#00cfff" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#0a0a2e" stop-opacity="0.3"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="55" fill="url(#orbGrad)" />
+          <circle cx="60" cy="60" r="55" fill="none" stroke="#00cfff" stroke-width="1" stroke-dasharray="4 8" opacity="0.5"/>
+          <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14" font-family="Rajdhani" font-weight="700">DROPS</text>
+          <text x="50%" y="66%" text-anchor="middle" dominant-baseline="middle" fill="#00cfff" font-size="24" font-family="Rajdhani" font-weight="700">⬡</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ MODAL LOGIN / CADASTRO ══════════════════ -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal auth-modal">
+    <button class="modal-close" id="closeModal">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Entrar</button>
+      <button class="auth-tab" data-tab="register">Cadastrar</button>
+    </div>
+
+    <div class="auth-form active" id="loginForm">
+      <div class="input-group">
+        <label>Login</label>
+        <input type="text" placeholder="Seu e-mail ou usuário" />
+      </div>
+      <div class="input-group">
+        <label>Senha</label>
+        <input type="password" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full">Entrar</button>
+      <button class="btn-google full">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Entrar com o Google
+      </button>
+      <a href="#" class="forgot-pass">Esqueceu sua senha?</a>
+    </div>
+
+    <div class="auth-form" id="registerForm">
+      <div class="input-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com" />
+      </div>
+      <div class="input-group">
+        <label>Senha</label>
+        <input type="password" placeholder="••••••••" />
+      </div>
+      <div class="input-group">
+        <label>Confirme sua senha</label>
+        <input type="password" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full">Criar Conta</button>
+      <button class="btn-google full">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Entrar com o Google
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CART SIDEBAR ══════════════════ -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Carrinho</h3>
+    <button id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Seu carrinho está vazio</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">Total: <span id="cartTotal">R$ 0,00</span></div>
+    <button class="btn-primary full">Finalizar Compra</button>
+  </div>
+</div>
+
+<!-- ══════════════════ TOAST ══════════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="footer" id="suporte">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,2 30,10 30,22 16,30 2,22 2,10" fill="none" stroke="#00cfff" stroke-width="1.5"/>
+          <polygon points="16,7 25,12 25,20 16,25 7,20 7,12" fill="#00cfff" opacity="0.15"/>
+          <path d="M10 16 L14 12 L18 16 L22 12" stroke="#00cfff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">NEMESSIS</span>
+      </div>
+      <p>A maior loja de jogos digitais do Brasil. Compre com segurança, receba na hora.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Discord">💬</a>
+        <a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Loja</h4>
+      <a href="#">Catálogo</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Lançamentos</a>
+    </div>
+    <div class="footer-links">
+      <h4>Plataformas</h4>
+      <a href="#">PC / Steam</a>
+      <a href="#">PlayStation</a>
+      <a href="#">Xbox</a>
+      <a href="#">Nintendo</a>
+      <a href="#">Mobile</a>
+    </div>
+    <div class="footer-links">
+      <h4>Suporte</h4>
+      <a href="#">Central de Ajuda</a>
+      <a href="#">Como Resgatar</a>
+      <a href="#">Política de Reembolso</a>
+      <a href="#">Contato</a>
+      <a href="#">Termos de Uso</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NEMESSIS — Todos os direitos reservados</span>
+    <span>Pagamento seguro via Pix, Cartão e Boleto</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
